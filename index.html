@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Quran">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0f1312" media="(prefers-color-scheme:dark)">
 <style>
-@font-face{font-family:"Amiri Quran";src:url(schrift/amiri-quran.woff2);font-display:swap;unicode-range:U+0600-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Hafs;src:url(schrift/uthmanic-hafs.ttf);font-display:swap}
 @font-face{font-family:Inter;src:url(schrift/inter-ext.woff2);font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+0300-036F,U+1E00-1EFF}
 @font-face{font-family:Inter;src:url(schrift/inter.woff2);font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2212}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1312);--ink:light-dark(#14201c,#f1f5f3);--mut:light-dark(#5a6762,#a3b0ab);--line:light-dark(#e8eeeb,#26302d);--on:light-dark(#e9f8f0,#15302680);--acc:light-dark(#0b7f56,#5fd6a4);--btn:light-dark(#0b7f56,#5fd6a4);--bi:light-dark(#fff,#08251a);--soft:light-dark(#f3f7f5,#1b2321);--pan:light-dark(#fff,#181f1d);--sh:light-dark(#0c2b1f24,#0009)}
@@ -39,8 +39,8 @@ ol{list-style:none;margin:0;padding:0}
 #verses button.on{background:var(--on)}
 .n{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--acc);font-weight:600;font-size:14px}
 .on .n{background:var(--btn);color:var(--bi)}
-.a{font-family:"Amiri Quran",serif;display:block}
-#verses .a{grid-column:1/-1;font-size:31px;line-height:2.2;text-align:right}
+.a{font-family:Hafs,"Amiri Quran",serif;display:block}
+#verses .a{grid-column:1/-1;font-size:35px;line-height:2.05;text-align:right}
 .t{display:block;font-size:17px;font-weight:600;line-height:1.45}.d{display:block;color:var(--mut);margin-top:5px}
 #basm button{text-align:center;display:block}#basm .a{text-align:center;font-size:27px;padding-bottom:8px;color:var(--acc)}#basm .t{font-size:15px;font-weight:500}
 #next{width:100%;min-height:58px;margin:18px 0;border:0;border-radius:29px;background:var(--on);color:var(--acc);font-weight:600;font-size:17px;padding:8px 16px}
@@ -249,7 +249,7 @@ const go=async(i,tap)=>{const my=++token,n=id(i),solo=$("rep").value==="verse",[
 const tick=()=>{cancelAnimationFrame(raf);follow();if(want)raf=requestAnimationFrame(tick)};
 const follow=()=>{if(!want||clip||au.src!==url||cur<0||!rows.length)return;const t=base+au.currentTime+.03;
  let i=cur;while(i+1<rows.length&&teil(i+1)===teil(cur)&&times(i+1)[0]<=t)i++;if(i>cur){cur=i;paint();see(i)}};
-const texts=new Map(),text=n=>{if(!texts.has(n)){const p=fetch(`text/${String(n).padStart(3,"0")}.json`).then(r=>{if(!r.ok)throw 0;return r.json()});p.catch(()=>texts.delete(n));texts.set(n,p)}return texts.get(n)};
+const texts=new Map(),text=n=>{if(!texts.has(n)){const p=fetch(`verse/${String(n).padStart(3,"0")}.json`).then(r=>{if(!r.ok)throw 0;return r.json()});p.catch(()=>texts.delete(n));texts.set(n,p)}return texts.get(n)};
 const note=t=>{$("verses").innerHTML=`<li style="padding:24px 0">${t}</li>`};
 const pick=v=>{const i=rows.findIndex(r=>r.v===v);if(i<0)return;if(want)go(i,true);else{token++;drop();cur=i;paint();see(i)}};
 // Verse der Sure n in Juz j: [erster, letzter] oder null.
