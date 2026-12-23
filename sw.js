@@ -1,5 +1,5 @@
 // Macht die App ohne Internet nutzbar. Texte und Oberfläche werden vorab geladen, Aufnahmen nur auf Wunsch.
-const FASSUNG="quran-app-d59a0a56db",LAGER="quran-ton-1",KERN=["./", "app.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "schrift/inter-ext.woff2", "schrift/inter.woff2", "schrift/uthmanic-hafs.ttf", "tafsir/094.json", "tafsir/095.json", "tafsir/101.json", "tafsir/103.json", "tafsir/104.json", "tafsir/106.json", "tafsir/108.json", "tafsir/109.json", "tafsir/110.json", "tafsir/111.json", "tafsir/114.json"];
+const FASSUNG="quran-app-c08dcc9f44",LAGER="quran-ton-1",KERN=["./", "app.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "schrift/inter-ext.woff2", "schrift/inter.woff2", "schrift/uthmanic-hafs.ttf"];
 const TEXTE=Array.from({length:114},(_,i)=>`verse/${String(i+1).padStart(3,"0")}.json`);
 addEventListener("install",e=>e.waitUntil(caches.open(FASSUNG).then(c=>c.addAll([...KERN,...TEXTE].map(u=>new Request(u,{cache:"reload"})))).then(()=>skipWaiting())));
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("quran-app-")&&n!==FASSUNG).map(n=>caches.delete(n)))).then(()=>clients.claim())));
