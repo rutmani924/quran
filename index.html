@@ -35,18 +35,18 @@ h1{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.02em}#hero .s
 main{max-width:760px;margin:auto;padding:8px 12px 230px}
 ol{list-style:none;margin:0;padding:0}
 #verses li+li{border-top:1px solid var(--line)}
-#verses button{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 12px;width:100%;border:0;background:none;padding:18px 12px;text-align:start;border-radius:20px}
-#verses button.on{background:var(--on)}
+#verses .v{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 12px;width:100%;border:0;background:none;padding:18px 12px;text-align:start;border-radius:20px}
+#verses .v.on{background:var(--on)}
 .n{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--acc);font-weight:600;font-size:14px}
 .on .n{background:var(--btn);color:var(--bi)}
 .a{font-family:Hafs,"Amiri Quran",serif;display:block}
 #verses .a{grid-column:1/-1;font-size:35px;line-height:2.05;text-align:right}
 .t{display:block;font-size:17px;font-weight:600;line-height:1.45}.d{display:block;color:var(--mut);margin-top:5px}
-#basm button{text-align:center;display:block}#basm .a{text-align:center;font-size:27px;padding-bottom:8px;color:var(--acc)}#basm .t{font-size:15px;font-weight:500}
+#basm .v{text-align:center;display:block}#basm .a{text-align:center;font-size:27px;padding-bottom:8px;color:var(--acc)}#basm .t{font-size:15px;font-weight:500}
 #next{width:100%;min-height:58px;margin:18px 0;border:0;border-radius:29px;background:var(--on);color:var(--acc);font-weight:600;font-size:17px;padding:8px 16px}
 .src{color:var(--mut);font-size:14px}details{color:var(--mut);font-size:15px;background:var(--soft);border-radius:18px;padding:14px 18px;margin:14px 0}summary{cursor:pointer;font-weight:600;color:var(--ink)}details b{color:var(--ink)}
 footer{position:fixed;inset:auto 0 0;z-index:2;pointer-events:none;padding:0 10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0000,var(--bg) 60%)}
-footer>div{pointer-events:auto;max-width:640px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;gap:10px 6px;align-items:end;background:var(--pan);border:1px solid var(--line);border-radius:26px;box-shadow:0 8px 30px var(--sh);padding:12px 14px 14px}
+footer>div{pointer-events:auto;max-width:640px;margin:auto;display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr);gap:10px 6px;align-items:end;background:var(--pan);border:1px solid var(--line);border-radius:26px;box-shadow:0 8px 30px var(--sh);padding:12px 14px 14px}
 .who{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:12px;align-items:center}#msg{margin:0;font-size:15px;font-weight:600;line-height:1.25;padding-left:4px}
 .ctl{display:flex;gap:0;align-items:center}
 .ctl button{width:44px;height:46px;border:0;border-radius:50%;background:none;display:grid;place-items:center}
@@ -67,19 +67,32 @@ dialog>div{max-width:1100px;margin:auto;padding:0 16px 30px}
 #alle{grid-column:1/-1;box-shadow:none;background:var(--on);width:100%}.off[hidden]{display:none}
 #tipp{display:flex;gap:12px;align-items:center;background:var(--on);border-radius:20px;padding:12px 8px 12px 18px;margin:8px 0;font-size:15px}#tipp[hidden]{display:none}#tipp p{margin:0;flex:1}#tipp button{flex:none;min-height:44px;border:0;background:none;color:var(--acc);font-weight:600;padding:0 12px}
 #tin{max-width:680px;margin:auto;font-size:17px;line-height:1.65;overflow-wrap:break-word}#tin .hin{font-size:14px;line-height:1.5;color:var(--mut);background:var(--soft);border-radius:18px;padding:14px 18px}#tin h3{font-size:14px;color:var(--acc);margin:34px 0 6px}#tin blockquote{margin:0 0 14px;padding:2px 0 2px 16px;border-left:3px solid var(--acc);font-weight:600;line-height:1.5}#tin q{quotes:none;font-style:italic}#tin q small{font-style:normal;font-size:14px;color:var(--mut);white-space:nowrap}#tin .hin a{padding:0!important}#tin a{color:var(--acc);font-weight:600;display:inline-block;padding:10px 0}
+#verses li{position:relative}#verses li:not(#basm) .v>span:last-child{padding-right:44px}
+#verses .m{position:absolute;right:2px;bottom:8px;width:48px;height:48px;border:0;background:none;display:grid;place-items:center;border-radius:50%}
+.m svg{width:28px;height:28px;padding:5px;border-radius:50%;border:2px solid light-dark(#8a9893,#71807a);fill:none;stroke:#0000;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.m[aria-pressed=true] svg{background:var(--btn);border-color:var(--btn);stroke:var(--bi)}
+#verses li.in::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc)}
+#verses li.in .v{border-radius:0 20px 20px 0}
+#absch{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#absch[hidden]{display:none}
+html:has(#absch:not([hidden])){scroll-padding-bottom:300px}body:has(#absch:not([hidden])) main{padding-bottom:300px}
+#hero .st{display:block;max-width:300px;margin:16px auto 0}.st p{margin:0 0 6px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.st div{display:block!important;height:8px;border-radius:4px;background:light-dark(#d3e2db,#2b3834);overflow:hidden}.st i{display:block;height:100%;width:0;border-radius:4px;background:var(--btn)}
+#dlg .st{padding:4px 8px 12px}#list .voll .n{background:var(--btn);color:var(--bi)}
 </style></head><body>
 <div id="bar"><a class="ar" id="prev-s" aria-label="Zurück">‹</a><button type="button" id="open" aria-haspopup="dialog"><span id="now">Sure wählen</span><small>Alle Suren</small></button><a class="ar" id="next-s" aria-label="Weiter">›</a></div>
-<header id="hero"><svg aria-hidden="true"><defs><pattern id="p" width="72" height="72" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M36 10l7.600 7.600h10.800v10.800L62 36l-7.600 7.600v10.800H43.600L36 62l-7.600-7.600H17.600V43.600L10 36l7.600-7.600V17.600h10.800z"/><path d="M36 0v10M36 62v10M0 36h10M62 36h10M54.400 17.600L72 0M17.600 17.600L0 0M17.600 54.400L0 72M54.400 54.400L72 72"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg><p class="a" lang="ar" dir="rtl" id="h-a"></p><h1 id="h-n">Quran auswendig lernen</h1><p class="sub" id="h-s"></p><div><label id="jl" hidden>Zu Vers<select id="jump"></select></label><button type="button" class="off" id="off" hidden></button><button type="button" class="off" id="taf" aria-haspopup="dialog">Tafsir lesen</button></div></header>
+<header id="hero"><svg aria-hidden="true"><defs><pattern id="p" width="72" height="72" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M36 10l7.600 7.600h10.800v10.800L62 36l-7.600 7.600v10.800H43.600L36 62l-7.600-7.600H17.600V43.600L10 36l7.600-7.600V17.600h10.800z"/><path d="M36 0v10M36 62v10M0 36h10M62 36h10M54.400 17.600L72 0M17.600 17.600L0 0M17.600 54.400L0 72M54.400 54.400L72 72"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg><p class="a" lang="ar" dir="rtl" id="h-a"></p><h1 id="h-n">Quran auswendig lernen</h1><p class="sub" id="h-s"></p><div><label id="jl" hidden>Zu Vers<select id="jump"></select></label><button type="button" class="off" id="off" hidden></button><button type="button" class="off" id="taf" aria-haspopup="dialog">Tafsir lesen</button><button type="button" class="off" id="gel"></button></div><div class="st" id="st1"><p></p><div aria-hidden="true"><i></i></div></div></header>
 <main><div id="tipp" hidden><p><b>Als App speichern:</b> In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.</p><button type="button" id="tw">Okay</button></div><ol id="verses"></ol><a id="next"></a>
 <details><summary>Aussprache der Umschrift</summary><p><b>ā ī ū</b> lang · <b>ʿ</b> „Ain“, gepresster Kehllaut · <b>ʾ</b> kurzer Stimmabsatz · <b>ḥ</b> stark gehauchtes h · <b>ṣ ḍ ṭ ẓ</b> dumpfe, kräftige Laute · <b>th</b> wie englisch „think“ · <b>dh</b> wie englisch „this“ · <b>gh</b> wie ein deutsches Zäpfchen-r · <b>kh</b> wie ch in „Bach“ · <b>q</b> k tief im Rachen · <b>r</b> gerollt · <b>w</b> wie englisch „water“ · <b>y</b> wie j in „ja“ · <b>z</b> weiches s wie in „Rose“ · <b>s</b> scharfes s · <b>dsch</b> wie in „Dschungel“</p><p>Am Versende steht die Form mit Pause. Verschmelzungen zwischen zwei Wörtern sind nicht eingezeichnet, dafür ist die Rezitation da.</p></details>
+<p class="src">Was du als gelernt markierst, bleibt nur auf diesem Gerät gespeichert.</p>
 <p class="src">Gespeicherte Suren laufen ohne Internet. Gespeichert wird immer für den gerade gewählten Rezitator.</p>
 <p class="src">Tafsir: Ibn Kathir, arabischer Text nach quran.com, deutsche Übersetzung von einer KI, nicht geprüft.</p>
 <p class="src">Tippe auf einen Vers, um ab dort zu hören. Rezitation: Yasser Al-Dosari und Muhammad Al-Luhaidan, mp3quran.net und everyayah.com. Arabischer Text: Uthmani (Hafs). Übersetzung: Frank Bubenheim &amp; Nadeem Elyas. Die Umschrift wurde automatisch aus dem arabischen Text erstellt und ist nur eine Hilfe.</p></main>
 <footer><div><div class="who"><p id="msg" role="status"></p><select id="rez" aria-label="Rezitator"><option value="dosari">Yasser Al-Dosari</option><option value="luhaidan">Muhammad Al-Luhaidan</option></select></div>
-<label>Wiederholen<select id="rep"><option value="none">Aus</option><option value="verse">Ein Vers</option><option value="sura">Ganze Sure</option></select></label>
+<div id="absch" role="group" aria-label="Abschnitt wiederholen" hidden><label>Von Vers<select id="von"></select></label><label>Bis Vers<select id="bis"></select></label><label>Jeden Vers<select id="mal"><option value="1">1-mal</option><option value="2">2-mal</option><option value="3">3-mal</option><option value="5">5-mal</option><option value="7">7-mal</option><option value="10">10-mal</option><option value="20">20-mal</option></select></label></div>
+<label>Wiederholen<select id="rep"><option value="none">Aus</option><option value="verse">Ein Vers</option><option value="part">Abschnitt</option><option value="sura">Ganze Sure</option></select></label>
 <div class="ctl"><button type="button" id="pv" aria-label="Vorheriger Vers"><svg viewBox="0 0 24 24"><path d="M6 5h2.500v14H6zM19 5v14L9.500 12z"/></svg></button><button type="button" id="play" aria-label="Abspielen"><svg viewBox="0 0 24 24"><path id="ico" d="M7 4v16l13-8z"/></svg></button><button type="button" id="nv" aria-label="Nächster Vers"><svg viewBox="0 0 24 24"><path d="M15.500 5H18v14h-2.500zM5 5v14l9.500-7z"/></svg></button></div>
 <label>Tempo<select id="speed"><option value="0.75">0,75×</option><option value="1" selected>1×</option></select></label></div></footer>
-<dialog id="dlg" aria-labelledby="dt"><div><div class="top"><h2 id="dt">Sure wählen</h2><button type="button" id="close">Schließen</button><input id="q" type="search" placeholder="Name oder Nummer suchen" aria-label="Sure suchen" autocomplete="off"><div id="juz" role="group" aria-label="Nach Juz filtern"></div><button type="button" class="off" id="alle" hidden></button></div><ol id="list"></ol><p id="none" hidden>Keine Sure gefunden.</p></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div><div class="top"><h2 id="dt">Sure wählen</h2><button type="button" id="close">Schließen</button><input id="q" type="search" placeholder="Name oder Nummer suchen" aria-label="Sure suchen" autocomplete="off"><div id="juz" role="group" aria-label="Nach Juz filtern"></div><button type="button" class="off" id="alle" hidden></button></div><div class="st" id="st2"><p></p><div aria-hidden="true"><i></i></div></div><ol id="list"></ol><p id="none" hidden>Keine Sure gefunden.</p></div></dialog>
 <dialog id="tdlg" aria-labelledby="tt"><div><div class="top"><h2 id="tt"></h2><button type="button" id="tzu">Schließen</button></div><article id="tin"></article></div></dialog>
 <audio id="au" preload="auto"></audio>
 <script>{
@@ -225,42 +238,53 @@ const cut=async(f,[a,b])=>{const fr=Math.max(0,Math.floor(a/.024)-4),part=f.part
  const w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));w(0,"RIFF");v.setUint32(4,36+2*(n+pause),true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,R,true);v.setUint32(28,2*R,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,2*(n+pause),true);
  const fi=.04*R,fo=Math.min(.35*R,n/3);for(let i=0;i<n;i++){const g=Math.min(1,i/fi,(n-i)/fo);v.setInt16(44+2*i,Math.max(-1,Math.min(1,x[s+i]*g*g*(3-2*g)))*32767,true)}
  return new Blob([v.buffer],{type:"audio/wav"})};
-const btns=()=>[...document.querySelectorAll("#verses button")];
+const btns=()=>[...document.querySelectorAll("#verses .v")];
+// Abschnitt: erste und letzte Zeile, oder null. nr zählt, wie oft der laufende Vers schon kam, ende ist die letzte Zeile der geladenen Tonspur.
+let nr=1,ende=-1;
+const art=()=>$("rep").value,mal=()=>art()==="part"?+$("mal").value:1,zeile=v=>rows.findIndex(r=>r.v===v);
+const ab=()=>art()==="part"&&rows.length?[zeile(+$("von").value),zeile(+$("bis").value)]:null;
+const drin=i=>{const a=ab();return!a||i>=a[0]&&i<=a[1]};
+// Der ausgeschnittene Vers wird gemerkt, damit der nächste im Abschnitt ohne Wartezeit beginnt.
+const schnitte=new Map(),schnitt=i=>{const k=id(i)+":"+i,z=times(i);if(!schnitte.has(k)){const p=load(id(i)).then(f=>cut(f,z));p.catch(()=>schnitte.delete(k));schnitte.set(k,p);if(schnitte.size>4)schnitte.delete(schnitte.keys().next().value)}return schnitte.get(k)};
 const info=()=>SUREN.find(s=>s[0]===sure);
 const paint=()=>{$("ico").setAttribute("d",want?"M6 4h4.500v16H6zM13.500 4H18v16h-4.500z":"M7 4v16l13-8z");$("play").setAttribute("aria-label",want?"Pause":"Abspielen");
- btns().forEach((b,i)=>b.classList.toggle("on",i===cur));$("msg").textContent=cur<0?`${info()[1]}, ${info()[4]} Verse`:!rows[cur].v?"Basmala":`Vers ${rows[cur].v} von ${info()[4]}`};
+ btns().forEach((b,i)=>b.classList.toggle("on",i===cur));const a=ab();[...$("verses").children].forEach((l,i)=>l.classList.toggle("in",!!a&&i>=a[0]&&i<=a[1]));$("msg").textContent=cur<0?`${info()[1]}, ${info()[4]} Verse`:!rows[cur].v?"Basmala":`Vers ${rows[cur].v}`+(mal()>1&&want&&clip?` · ${nr}. von ${mal()}`:` von ${info()[4]}`)};
 const fail=()=>{want=false;paint();$("msg").textContent=navigator.onLine===false?"Du bist offline und diese Sure ist nicht gespeichert.":"Die Aufnahme konnte nicht geladen werden. Versuche es noch einmal."};
 const stop=()=>{token++;want=false;au.pause();cur=-1;paint()};
-const see=i=>{const el=btns()[i];el.scrollIntoView({block:el.offsetHeight>innerHeight-290?"start":"center",behavior:calm.matches?"auto":"smooth"})};
+const see=i=>{const el=btns()[i];el.scrollIntoView({block:el.offsetHeight>innerHeight-document.querySelector("footer").offsetHeight-130?"start":"center",behavior:calm.matches?"auto":"smooth"})};
 const ready=()=>au.readyState>0?Promise.resolve():new Promise((ok,no)=>{const end=(f,e)=>{clearTimeout(t);au.removeEventListener("loadedmetadata",a);au.removeEventListener("error",b);f(e)},a=()=>end(ok),b=()=>end(no,Error("audio")),t=setTimeout(b,6000);au.addEventListener("loadedmetadata",a);au.addEventListener("error",b)});
-const use=(blob,c,from)=>{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);clip=c;base=from;au.src=url;au.loop=c;au.playbackRate=au.defaultPlaybackRate=+$("speed").value;return ready()};
+const use=(blob,c,from)=>{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);clip=c;base=from;au.src=url;au.loop=c&&art()==="verse";au.playbackRate=au.defaultPlaybackRate=+$("speed").value;return ready()};
 const drop=()=>{if(url){au.removeAttribute("src");URL.revokeObjectURL(url);url=null}};
 // Jeder Start bekommt ein Stück der Datei, das genau beim gewählten Vers beginnt. So muss nie gespult werden (iPhone).
-const go=async(i,tap)=>{const my=++token,n=id(i),solo=$("rep").value==="verse",[a,b]=times(i),f0=Math.floor(a/.024),move=tap||i!==cur;cur=i;want=true;paint();if(move)see(i);
+const go=async(i,tap)=>{const my=++token,n=id(i),A=ab(),solo=art()==="verse"||mal()>1,[a,b]=times(i),f0=Math.floor(a/.024),move=tap||i!==cur;cur=i;nr=1;want=true;clip=solo;
+ ende=i;if(!solo)while(ende+1<rows.length&&teil(ende+1)===teil(i)&&!(A&&ende>=A[1]))ende++;
+ const f1=!solo&&A&&ende===A[1]?Math.ceil(times(ende)[1]/.024):0;paint();if(move)see(i);
  try{au.loop=false;if(tap){au.src=SILENT;au.play().catch(()=>{})}
   const wait=setTimeout(()=>{if(my===token)$("msg").textContent="Aufnahme lädt …"},400);
   let f;try{f=await load(n)}finally{clearTimeout(wait)}if(my!==token)return;paint();
-  const nx=rows.findIndex((_,j)=>teil(j)>teil(i));if(!solo&&nx>0)load(id(nx)).catch(()=>{});
-  if(solo){let w=null;try{w=await cut(f,[a,b])}catch{}
+  const nx=rows.findIndex((_,j)=>teil(j)>teil(i));if(!solo&&nx>0&&drin(nx))load(id(nx)).catch(()=>{});
+  if(solo){let w=null;try{w=await schnitt(i)}catch{}
    if(my!==token)return;
    try{if(!w)throw 0;await use(w,true,a)}catch{if(my!==token)return;await use(f.part(f0,Math.ceil(b/.024)),true,a);au.loop=false}
   }
   // Klappt der Start nicht sofort, wird er einmal wiederholt.
-  for(let k=0;;k++)try{if(!solo||k)await use(solo?f.part(f0,Math.ceil(b/.024)):f.part(f0),solo,solo?a:f0*.024);if(k&&solo)au.loop=false;if(my!==token)return;if(want)await au.play();break}catch(e){if(my!==token)return;if(k||e.name==="NotAllowedError")throw e}
-  if(want)tick()}catch(e){if(my===token&&e.name!=="AbortError")fail()}};
+  for(let k=0;;k++)try{if(!solo||k)await use(solo?f.part(f0,Math.ceil(b/.024)):f.part(f0,f1),solo,solo?a:f0*.024);if(k&&solo)au.loop=false;if(my!==token)return;if(want)await au.play();break}catch(e){if(my!==token)return;if(k||e.name==="NotAllowedError")throw e}
+  if(want)tick();if(solo&&A)schnitt(i<A[1]?i+1:A[0]).catch(()=>{})}catch(e){if(my===token&&e.name!=="AbortError")fail()}};
 // Die Aufnahme läuft durch. Hier wandert nur die Markierung mit.
 const tick=()=>{cancelAnimationFrame(raf);follow();if(want)raf=requestAnimationFrame(tick)};
 const follow=()=>{if(!want||clip||au.src!==url||cur<0||!rows.length)return;const t=base+au.currentTime+.03;
- let i=cur;while(i+1<rows.length&&teil(i+1)===teil(cur)&&times(i+1)[0]<=t)i++;if(i>cur){cur=i;paint();see(i)}};
+ let i=cur;while(i<ende&&times(i+1)[0]<=t)i++;if(i>cur){cur=i;paint();see(i)}};
 const texts=new Map(),text=n=>{if(!texts.has(n)){const p=fetch(`verse/${String(n).padStart(3,"0")}.json`).then(r=>{if(!r.ok)throw 0;return r.json()});p.catch(()=>texts.delete(n));texts.set(n,p)}return texts.get(n)};
 const note=t=>{$("verses").innerHTML=`<li style="padding:24px 0">${t}</li>`};
-const pick=v=>{const i=rows.findIndex(r=>r.v===v);if(i<0)return;if(want)go(i,true);else{token++;drop();cur=i;paint();see(i)}};
+// Wer einen Vers außerhalb des Abschnitts wählt, beendet die Abschnitt-Schleife.
+const raus=i=>{if(!drin(i)){$("rep").value="none";zeig()}};
+const pick=v=>{const i=zeile(v);if(i<0)return;raus(i);if(want)go(i,true);else{token++;drop();cur=i;paint();see(i)}};
 // Verse der Sure n in Juz j: [erster, letzter] oder null.
 const span=(n,j)=>{const [s,v]=JUZ[j-1],[t,w]=JUZ[j]||[115,1];if(n<s||n>t||n===t&&w===1)return null;return[n===s?v:1,n===t?w-1:SUREN[n-1][4]]};
 const link=(n,j)=>{const a=j?span(n,j)[0]:1;return"#sure-"+n+(a>1?"-"+a:"")};
 const teilText=(n,j)=>{const [a,b]=span(n,j);return b-a+1===SUREN[n-1][4]?`${b} Verse`:`Vers ${a} bis ${b}`};
 const wire=(el,h)=>{h?el.setAttribute("href",h):el.removeAttribute("href")};
-const show=async(n,v)=>{sure=n>0&&n<115?n:1;const [no,name,de,ar,zahl]=info(),js=JUZ.map((_,j)=>j+1).filter(j=>span(no,j));rows=[];stop();store("sure",no);
+const show=async(n,v)=>{sure=n>0&&n<115?n:1;const [no,name,de,ar,zahl]=info(),js=JUZ.map((_,j)=>j+1).filter(j=>span(no,j));rows=[];stop();store("sure",no);weggel=0;stand();
  $("now").textContent=`${no}. ${name}`;$("h-a").textContent=ar;$("h-n").textContent=name;$("h-s").textContent=`${de} · ${zahl} Verse · Juz ${js[0]}${js.length>1?" bis "+js.at(-1):""}`;
  $("jl").hidden=zahl<12;$("jump").innerHTML=Array.from({length:zahl},(_,i)=>`<option>${i+1}</option>`).join("");
  wire($("prev-s"),no>1&&link(no-1));wire($("next-s"),no<114&&link(no+1));wire($("next"),no<114&&link(no+1));
@@ -268,29 +292,60 @@ const show=async(n,v)=>{sure=n>0&&n<115?n:1;const [no,name,de,ar,zahl]=info(),js
  scrollTo(0,0);note("Verse werden geladen …");
  let d;try{d=await text(no)}catch{if(sure===no)note("Die Verse konnten nicht geladen werden. Bitte lade die Seite neu.");return}
  if(sure!==no)return;rows=d;
- const li=(a,t,d,v)=>`<li${v?"":' id="basm"'}><button type="button"><span class="a" lang="ar" dir="rtl">${esc(a)}</span>${v?star(v):""}<span><span class="t">${esc(t)}</span><span class="d">${esc(d)}</span></span></button></li>`;
+ const li=(a,t,d,v)=>`<li${v?"":' id="basm"'}><button type="button" class="v"><span class="a" lang="ar" dir="rtl">${esc(a)}</span>${v?star(v):""}<span><span class="t">${esc(t)}</span><span class="d">${esc(d)}</span></span></button>${v?`<button type="button" class="m" data-v="${v}" aria-label="Vers ${v} gelernt" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5.500 5.500L20 6.500"/></svg></button>`:""}</li>`;
  $("verses").innerHTML=rows.map(r=>li(r.a,r.t,r.d,r.v)).join("");
- btns().forEach((b,i)=>b.onclick=()=>go(i,true));
+ btns().forEach((b,i)=>b.onclick=()=>{raus(i);go(i,true)});
+ $("verses").querySelectorAll(".m").forEach(b=>b.onclick=()=>merke(sure,[+b.dataset.v],b.getAttribute("aria-pressed")!=="true"));stand();if(art()==="part"){if(v>1&&v<=zahl)cur=zeile(v);bereich()}
  if(v>1&&v<=zahl)pick(v);
  load(id(Math.max(cur,0))).catch(()=>{})};
+// Fortschritt: gelernte Verse je Sure, nur auf diesem Gerät (localStorage "gelernt": {"94":[1,2,3]}).
+const gel=new Map(),VERSE=SUREN.reduce((s,x)=>s+x[4],0);
+const lies=()=>{gel.clear();try{for(const [n,l] of Object.entries(JSON.parse(store("gelernt"))||{})){const z=SUREN[n-1]?.[4];if(z&&Array.isArray(l))gel.set(+n,new Set(l.filter(v=>Number.isInteger(v)&&v>0&&v<=z)))}}catch{}};
+const zahl=(n,[a,b]=[1,SUREN[n-1][4]])=>{let c=0;for(const v of gel.get(n)||[])if(v>=a&&v<=b)c++;return c},voll=n=>zahl(n)===SUREN[n-1][4];
+const balken=(el,t,x,y)=>{el.querySelector("p").textContent=t;el.querySelector("i").style.width=100*x/y+"%"};
+let weggel=0;
+const stand=()=>{const z=info()[4],x=zahl(sure);$("verses").querySelectorAll(".m").forEach(b=>b.setAttribute("aria-pressed",!!gel.get(sure)?.has(+b.dataset.v)));
+ balken($("st1"),x===z?"Ganze Sure gelernt":`${x} von ${z} Versen gelernt`,x,z);$("gel").textContent=x<z?"Sure als gelernt markieren":weggel===sure?"Wirklich zurücksetzen?":"Sure gelernt ✓"};
+const gesamt=()=>{let x=0,y=0,s=0;const l=SUREN.map(s=>s[0]).filter(n=>!jz||span(n,jz));for(const n of l){const [a,b]=jz?span(n,jz):[1,SUREN[n-1][4]];x+=zahl(n,[a,b]);y+=b-a+1;if(voll(n))s++}
+ const p=100*x/y,f=n=>n.toLocaleString("de");balken($("st2"),jz?`Juz ${jz}: ${f(x)} von ${f(y)} Versen gelernt`:`${f(x)} von ${f(VERSE)} Versen gelernt · ${s} von 114 Suren`,x,y)};
+const merke=(n,vs,an)=>{lies();const s=gel.get(n)||new Set();vs.forEach(v=>an?s.add(v):s.delete(v));s.size?gel.set(n,s):gel.delete(n);
+ try{localStorage.setItem("gelernt",JSON.stringify(Object.fromEntries([...gel].map(([k,v])=>[k,[...v].sort((a,b)=>a-b)]))));navigator.storage?.persist?.().catch(()=>{})}catch{lies();stand();$("msg").textContent="Konnte nicht gespeichert werden.";return}
+ weggel=0;stand()};
+$("gel").onclick=()=>{const n=sure,alle=Array.from({length:info()[4]},(_,i)=>i+1);if(!voll(n))return merke(n,alle,true);if(weggel===n)return merke(n,alle,false);
+ weggel=n;stand();setTimeout(()=>{if(weggel===n){weggel=0;stand()}},4000)};
+addEventListener("storage",e=>{if(e.key==="gelernt"||e.key===null){lies();stand();if($("dlg").open)list()}});lies();
 const fold=s=>s.toLowerCase().normalize("NFD").replace(/[^a-z0-9\u0621-\u064a]/g,"");
 let jz=0;
 const list=()=>{const q=fold($("q").value),hit=SUREN.filter(s=>(!jz||span(s[0],jz))&&(!q||(/^\d+$/.test(q)?String(s[0]).startsWith(q):fold(s[1]+s[2]+s[3]).includes(q))));
- $("list").innerHTML=hit.map(([n,a,d,r,c])=>{const j=jz;return`<li><a href="${link(n,j)}"${n===sure?' aria-current="true"':""}>${star(n)}<span><b>${a}</b><small>${d} · ${jz?teilText(n,j):c+" Verse"}${da(n)?" · offline":""}</small></span><span class="a" lang="ar" dir="rtl">${r}</span></a></li>`}).join("");$("none").hidden=hit.length>0;
- $("juz").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===jz));knoepfe()};
+ $("list").innerHTML=hit.map(([n,a,d,r,c])=>{const j=jz;const x=zahl(n);return`<li><a${voll(n)?' class="voll"':""} href="${link(n,j)}"${n===sure?' aria-current="true"':""}>${star(n)}<span><b>${a}</b><small>${d} · ${jz?teilText(n,j):c+" Verse"}${voll(n)?" · gelernt":x?` · ${x} gelernt`:""}${da(n)?" · offline":""}</small></span><span class="a" lang="ar" dir="rtl">${r}</span></a></li>`}).join("");$("none").hidden=hit.length>0;
+ $("juz").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===jz));gesamt();knoepfe()};
 $("juz").innerHTML='<button type="button">Alle</button>'+JUZ.map((_,i)=>`<button type="button">Juz ${i+1}</button>`).join("");
 $("juz").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{jz=i;$("q").value="";list();$("dlg").scrollTop=0});
 $("open").onclick=()=>{$("q").value="";list();$("dlg").showModal();$("close").focus();$("list").querySelector("[aria-current]")?.scrollIntoView({block:"center"})};
 $("close").onclick=()=>$("dlg").close();$("q").oninput=()=>{jz=0;list();$("dlg").scrollTop=0};
 $("list").onclick=e=>{if(e.target.closest("a"))$("dlg").close()};
 $("jump").onchange=()=>pick(+$("jump").value);
-$("play").onclick=()=>{if(!rows.length)return;if(want){want=false;au.pause();paint()}else if(cur>=0&&url&&au.src===url&&!au.ended){want=true;paint();au.play().then(tick).catch(fail)}else go(cur<0&&$("rep").value==="verse"&&!rows[0].v?1:Math.max(cur,0),true)};
+$("play").onclick=()=>{if(!rows.length)return;if(want){want=false;au.pause();paint()}else if(cur>=0&&url&&au.src===url&&!au.ended){want=true;paint();au.play().then(tick).catch(fail)}else go(ab()?(cur>=0&&drin(cur)?cur:ab()[0]):cur<0&&art()==="verse"&&!rows[0].v?1:Math.max(cur,0),true)};
 $("rez").value=store("rez")==="luhaidan"?"luhaidan":"dosari";
 $("rez").onchange=()=>{store("rez",$("rez").value);knoepfe();const i=cur,on=want;token++;au.pause();if(on)go(i,true);else{drop();if(rows.length)load(id(Math.max(i,0))).catch(()=>{})}};
-$("rep").onchange=()=>{if($("rep").value==="verse"){if(want)go(Math.max(cur,rows[0].v?0:1),true);else drop()}else if(clip){if(want)au.loop=false;else drop()}};
-$("pv").onclick=()=>rows.length&&go(Math.max(cur-1,0),true);$("nv").onclick=()=>rows.length&&go(Math.min(cur+1,rows.length-1),true);
+// Den Abschnitt einrichten: zuletzt benutzter in dieser Sure, sonst vier Verse ab dem markierten.
+const zeig=()=>{$("absch").hidden=art()!=="part";paint()};
+const bereich=()=>{const z=info()[4],o=Array.from({length:z},(_,i)=>`<option>${i+1}</option>`).join(""),v=cur<0?0:rows[cur].v;let [n,a,b,m]=(store("abschnitt")||"").split(",").map(Number);
+ if(!(n===sure&&a>=1&&a<=b&&b<=z&&(!v||v>=a&&v<=b))){a=Math.max(v,1);b=Math.min(a+3,z)}
+ $("von").innerHTML=$("bis").innerHTML=o;$("von").value=a;$("bis").value=b;$("mal").value=m||3;if(!$("mal").value)$("mal").value=3;zeig()};
+const neu=()=>{store("abschnitt",[sure,$("von").value,$("bis").value,$("mal").value].join());const i=cur>=0&&drin(cur)?cur:ab()[0];if(want)go(i,true);else{token++;drop();cur=i;paint();see(i)}};
+$("von").onchange=()=>{if(+$("bis").value<+$("von").value)$("bis").value=$("von").value;neu()};
+$("bis").onchange=()=>{if(+$("bis").value<+$("von").value)$("von").value=$("bis").value;neu()};
+$("mal").onchange=neu;
+$("rep").onchange=()=>{if(!rows.length)return zeig();if(art()==="part"){bereich();return neu()}zeig();
+ if(art()==="verse"){if(want)go(Math.max(cur,rows[0].v?0:1),true);else drop()}else if(want)au.loop=false;else drop()};
+$("pv").onclick=()=>{if(rows.length)go(Math.max(cur-1,ab()?.[0]??0),true)};
+$("nv").onclick=()=>{if(!rows.length)return;const a=ab();go(a?(cur>=a[0]&&cur<a[1]?cur+1:a[0]):Math.min(cur+1,rows.length-1),true)};
 $("speed").onchange=()=>{au.playbackRate=au.defaultPlaybackRate=+$("speed").value};
-au.onended=()=>{if(!want||au.src!==url)return;const nx=clip?-1:rows.findIndex((_,j)=>teil(j)>teil(cur));if(nx>0)return void go(nx);if(clip&&$("rep").value==="verse")go(cur);else if(clip&&cur<rows.length-1)go(cur+1);else if($("rep").value==="sura")go(0);else stop()};
+au.onended=()=>{if(!want||au.src!==url)return;const nx=ende+1,a=ab(),my=token;
+ if(art()==="verse")go(cur);
+ else if(a){if(clip&&nr<mal()){nr++;paint();au.play().catch(()=>{if(my===token)fail()})}else go(drin(nx)?nx:a[0])}
+ else if(nx<rows.length)go(nx);else if(art()==="sura")go(0);else stop()};
 au.ontimeupdate=follow;
 au.onpause=()=>{if(want&&au.src===url&&!au.ended&&au.readyState>2){want=false;paint()}};
 const route=()=>{const m=location.hash.match(/^#sure-(\d+)(?:-(\d+))?$/);show(m?+m[1]:+store("sure"),m?+m[2]:0)};
